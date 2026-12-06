@@ -4,7 +4,8 @@ DISK_IMG        := $(BUILD_DIR)/disco.img
 
 MBR_BIN         := $(BIN_DIR)/mbr.bin
 STAGE2_BIN      := $(BIN_DIR)/stage2.bin
-SUBDIRS         := arch
+KERNEL_BIN			:= $(BIN_DIR)/kern32.bin
+SUBDIRS         := arch kernel
 
 .PHONY: all clean build_subdirs image run debug
 
@@ -22,12 +23,12 @@ image: build_subdirs
 	dd if=$(STAGE2_BIN) of=$(DISK_IMG) bs=512 seek=1 conv=notrunc status=none
 
 	# Calcula automaticamente onde o Stage 2 termina (em setores de 512B):
-	# @STAGE2_SECTORS=$$(( ($$(stat -c%s $(STAGE2_BIN)) + 511) / 512 )); \
-	# KERNEL_START=$$(( 1 + $$STAGE2_SECTORS )); \
-	# dd if=$(KERNEL_BIN) of=$(DISK_IMG) bs=512 seek=$$KERNEL_START conv=notrunc status=none
+	@STAGE2_SECTORS=$$(( ($$(stat -c%s $(STAGE2_BIN)) + 511) / 512 )); \
+	KERNEL_START=$$(( 1 + $$STAGE2_SECTORS )); \
+	dd if=$(KERNEL_BIN) of=$(DISK_IMG) bs=512 seek=$$KERNEL_START conv=notrunc status=none
 
-run: $(DISK_IMG)
-	#qemu-system-i386 -drive format=raw,file=$(DISK_IMG)
+run:
+	bochs -f bochsrc.txt -q
 
 debug: $(DISK_IMG)
 	# qemu-system-i386 -drive format=raw,file=$(DISK_IMG) -s -S &

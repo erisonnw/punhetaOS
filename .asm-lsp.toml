@@ -5,6 +5,6 @@ instruction_set = "x86"
 
 [default_config.opts]
 compiler = "as"
-compile_flags_txt = ["--32", "-Iinclude/arch/", "-Iarch/core/", "-Iarch/i386/]
+compile_flags_txt = ["--32", "-Iinclude/arch/", "-Iarch/core/", "-Ikernel/core", "-Iinclude/kernel/"]
 diagnostics = true
 default_diagnostics = false
