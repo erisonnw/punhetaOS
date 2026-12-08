@@ -168,8 +168,6 @@ idt_pic:
               outb %al, $0xa1      # SLAVE
               outb %al, $0x80
 
-
-
 .section .data
 idt:          .space 256 * 8
 
@@ -178,9 +176,9 @@ idt_descriptor:
               .word (256 * 8) - 1
               .long idt
 
-divide_error:       .asciz "EXCEPTION: Divide Error (#DE)"
-invalid_opcode:     .asciz "EXCEPTION: Invalid Opcode (#UD)"
-double_fault:       .asciz "EXCEPTION: Double Fault (#DF)"
-error_code:         .asciz "EXCEPTION: Error Code (#GP): "
-page_fault:         .asciz "EXCEPTION: Page Fault (#PF) Error: "
+divide_error:       .asciz "[IDT] EXCEPTION: Divide Error (#DE)"
+invalid_opcode:     .asciz "[IDT] EXCEPTION: Invalid Opcode (#UD)"
+double_fault:       .asciz "[IDT] EXCEPTION: Double Fault (#DF)"
+error_code:         .asciz "[IDT] EXCEPTION: Error Code (#GP): "
+page_fault:         .asciz "[IDT] EXCEPTION: Page Fault (#PF) Error: "
 eip_error:          .asciz " | EIP: "

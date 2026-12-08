@@ -1,0 +1,44 @@
+# Compiled flat binaries & boot sectors
+*.bin
+*.sys
+*.com
+
+# Object files & intermediate outputs
+*.o
+*.obj
+*.elf
+*.out
+
+# Assembler listings & symbol maps
+*.lst
+*.map
+*.sym
+
+# Disk & floppy images
+*.img
+*.flp
+*.iso
+*.vfd
+*.vhd
+*.vmdk
+*.qcow2
+
+# Emulator logs, snapshots & configs (Bochs / QEMU)
+bochsout.txt
+*.bxrc.lock
+*.log
+*.lock
+
+# Common build directories
+build/
+bin/
+out/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
